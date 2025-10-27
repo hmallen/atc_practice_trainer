@@ -1,0 +1,13 @@
+{
+  "airport": "KBZN",
+  "runway": "12",
+  "pattern": "left",
+  "sequence": [
+    {"atc": "Ridgeline 33, taxi to runway 12 via Alpha, cross 8."},
+    {"pilot": "Bozeman Tower, Ridgeline 33 holding short runway 12, ready for takeoff."},
+    {"atc": "Ridgeline 33, cleared for takeoff, left closed traffic approved."},
+    {"pilot": "Ridgeline 33 cleared for takeoff 12, left closed traffic."},
+    {"atc": "Ridgeline 33, report left base 12."},
+    {"pilot": "Ridgeline 33, will report left base 12."}
+  ]
+}

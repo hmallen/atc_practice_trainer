@@ -1,0 +1,11 @@
+{
+  "keywords": {
+    "taxi": ["taxi", "via", "runway"],
+    "takeoff": ["cleared for takeoff"],
+    "landing": ["cleared to land", "touch and go"]
+  },
+  "penalties": {
+    "missing_call_sign": -2,
+    "incorrect_runway": -1
+  }
+}

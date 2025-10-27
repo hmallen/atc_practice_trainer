@@ -1,0 +1,7 @@
+openai
+speechrecognition
+pyttsx3
+pyaudio
+faster-whisper
+pygame
+rich

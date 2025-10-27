@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+*.env
+
+# macOS junk
+.DS_Store
+
+# Temporary audio files
+*.wav
+*.mp3
+

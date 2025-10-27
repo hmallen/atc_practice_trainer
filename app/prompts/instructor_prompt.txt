@@ -1,0 +1,5 @@
+After each exchange, evaluate the pilot’s transmission:
+- Phraseology accuracy (0–5)
+- Brevity (0–5)
+- Realism (0–5)
+Provide a short debrief after each circuit.

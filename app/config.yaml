@@ -1,0 +1,6 @@
+modes:
+  instructor: true
+  scoring: true
+  msfs_integration: false
+  voice_recognition: true
+  ai_voice: "ATC_FEMALE_1"
