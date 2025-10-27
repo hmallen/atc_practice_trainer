@@ -11,6 +11,10 @@ venv/
 env/
 ENV/
 *.env
+.env
+
+# Virtual environment
+.venv/
 
 # macOS junk
 .DS_Store

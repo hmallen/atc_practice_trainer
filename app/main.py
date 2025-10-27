@@ -1,8 +1,17 @@
+from dotenv import load_dotenv
+import os
+
+# explicitly load from project root, regardless of working directory
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"))
+
 import openai
 from prompts.loader import load_prompt
 from audio.tts import speak
 from audio.stt import listen
 from scoring.analyzer import evaluate
+from dotenv import load_dotenv
+load_dotenv()
+
 
 print("✅ ATC Practice Trainer starting...")
 
