@@ -19,7 +19,8 @@ from scoring.analyzer import evaluate
 
 print("✅ ATC Practice Trainer starting...")
 
-base_prompt = load_prompt("atc_base_prompt.txt")
+prompt_path = os.path.join(os.path.dirname(__file__), "prompts", "atc_base_prompt.txt")
+base_prompt = load_prompt(prompt_path)
 
 # Load configuration
 cfg_path = os.path.join(os.path.dirname(__file__), "config.yaml")
@@ -71,7 +72,7 @@ def run_session():
         print("🧠 Bozeman Tower thinking...")
         try:
             completion = client.chat.completions.create(
-                model="gpt-5-mini",
+                model="gpt-5-nano",
                 messages=[
                     {"role": "system", "content": base_prompt},
                     {"role": "user", "content": user_input},
@@ -96,6 +97,10 @@ def run_session():
             print(score_msg)
 
 if __name__ == "__main__":
-    run_session()
+    try:
+        run_session()
+    except KeyboardInterrupt:
+        print("\n👋 Exiting.")
+        sys.exit(0)
 
 
