@@ -8,6 +8,10 @@ import os
 import random
 import math
 from openai import OpenAI
+try:
+    import speech_recognition as sr  # optional provider
+except Exception:
+    sr = None
 
 client = OpenAI()
 
@@ -51,7 +55,7 @@ def stop_hiss(hiss_channel):
         hiss_channel.stop()
     pygame.mixer.quit()
 
-def listen():
+def listen_openai_ptt():
     """Push-to-talk mic capture with mic clicks and subtle sidetone hiss."""
     CHUNK = 1024
     FORMAT = pyaudio.paInt16
@@ -82,7 +86,7 @@ def listen():
     stream.stop_stream()
     stream.close()
     audio.terminate()
-    print("��  Processing audio…")
+    print("🎛️  Processing audio…")
 
     # Save to temp WAV
     with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as temp_wav:
@@ -110,4 +114,32 @@ def listen():
 
     os.remove(temp_filename)
     return text
+
+
+def listen_speechrec():
+    """Simple STT using SpeechRecognition + Google recognizer.
+    Returns empty string on failure or if SpeechRecognition not available.
+    """
+    if sr is None:
+        return ""
+    recognizer = sr.Recognizer()
+    try:
+        with sr.Microphone() as source:
+            print("You: ", end="", flush=True)
+            audio = recognizer.listen(source)
+        try:
+            return recognizer.recognize_google(audio)
+        except sr.UnknownValueError:
+            return ""
+    except Exception:
+        return ""
+
+
+def listen(provider: str = "openai_ptt"):
+    """Provider-selecting wrapper.
+    provider options: "openai_ptt" (default) or "sr" (SpeechRecognition).
+    """
+    if provider == "sr":
+        return listen_speechrec()
+    return listen_openai_ptt()
 

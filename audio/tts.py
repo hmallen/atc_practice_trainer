@@ -1,10 +1,7 @@
 # audio/tts.py
 import os
 import tempfile
-from openai import OpenAI
 import pygame
-from dotenv import load_dotenv
-load_dotenv()
 from openai import OpenAI
 
 client = OpenAI()
