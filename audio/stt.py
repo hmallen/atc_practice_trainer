@@ -74,24 +74,52 @@ def listen_openai_ptt():
     frames = []
 
     # Wait for user to press space
-    keyboard.wait("space")
-    print("🎤  Recording… (release SPACE to finish)")
-    play_beep(1000, 0.07)  # mic click ON
-    hiss = play_hiss_start()
+    try:
+        keyboard.wait("space")
+        print("🎤  Recording… (release SPACE to finish)")
+        play_beep(1000, 0.07)  # mic click ON
+        hiss = play_hiss_start()
+    except KeyboardInterrupt:
+        try:
+            pygame.mixer.quit()
+        except Exception:
+            pass
+        audio.terminate()
+        print("\n👋 Exiting.")
+        raise SystemExit(0)
 
-    stream = audio.open(format=FORMAT, channels=CHANNELS, rate=RATE,
-                        input=True, frames_per_buffer=CHUNK)
+    try:
+        stream = audio.open(format=FORMAT, channels=CHANNELS, rate=RATE,
+                            input=True, frames_per_buffer=CHUNK)
 
-    while keyboard.is_pressed("space"):
-        data = stream.read(CHUNK, exception_on_overflow=False)
-        frames.append(data)
+        while keyboard.is_pressed("space"):
+            data = stream.read(CHUNK, exception_on_overflow=False)
+            frames.append(data)
 
-    # Stop recording
-    stop_hiss(hiss)
-    play_beep(700, 0.07)  # mic click OFF
-    stream.stop_stream()
-    stream.close()
-    audio.terminate()
+        # Stop recording
+        stop_hiss(hiss)
+        play_beep(700, 0.07)  # mic click OFF
+        stream.stop_stream()
+        stream.close()
+        audio.terminate()
+    except KeyboardInterrupt:
+        try:
+            stop_hiss(hiss)
+        except Exception:
+            pass
+        try:
+            if 'stream' in locals() and stream:
+                stream.stop_stream()
+                stream.close()
+        except Exception:
+            pass
+        audio.terminate()
+        print("\n👋 Exiting.")
+        raise SystemExit(0)
+    duration_sec = (len(frames) * CHUNK) / RATE
+    if duration_sec < 0.12:
+        print("⚠️  No speech detected. Press and hold SPACE while speaking.")
+        return ""
     print("🎛️  Processing audio…")
 
     # Save to temp WAV
@@ -114,8 +142,16 @@ def listen_openai_ptt():
             )
         text = transcript.text.strip()
         print(f"🗣️  You said: {text}\n")
+    except KeyboardInterrupt:
+        os.remove(temp_filename)
+        print("\n👋 Exiting.")
+        raise SystemExit(0)
     except Exception as e:
-        print(f"[STT ERROR] {e}")
+        msg = str(e)
+        if "audio duration" in msg:
+            print("⚠️  Too short. Please hold SPACE a bit longer and try again.")
+        else:
+            print("⚠️  Could not transcribe. Please try again.")
         text = ""
 
     os.remove(temp_filename)
