@@ -4,3 +4,4 @@ modes:
   msfs_integration: false
   voice_recognition: true
   ai_voice: "ATC_FEMALE_1"
+  stt_provider: "openai_ptt"  # or "sr"
