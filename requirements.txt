@@ -5,3 +5,8 @@ pyaudio
 faster-whisper
 pygame
 rich
+python-dotenv
+keyboard
+pyyaml
+pytest
+ruff
