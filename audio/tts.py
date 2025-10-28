@@ -1,6 +1,12 @@
 # audio/tts.py
 import os
 import tempfile
+import warnings
+warnings.filterwarnings(
+    "ignore",
+    message=r"pkg_resources is deprecated as an API.*",
+    category=UserWarning,
+)
 import pygame
 from openai import OpenAI
 

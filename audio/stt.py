@@ -2,6 +2,12 @@
 import keyboard
 import pyaudio
 import wave
+import warnings
+warnings.filterwarnings(
+    "ignore",
+    message=r"pkg_resources is deprecated as an API.*",
+    category=UserWarning,
+)
 import pygame
 import tempfile
 import os
