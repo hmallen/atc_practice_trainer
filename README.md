@@ -80,11 +80,10 @@ Copy-Item .env.example .env
 ## Configuration
 
 - `app/config.yaml` — main runtime options (modes, toggles, voice selections).
-- `prompts/` — base prompt templates used to drive the AI behaviors.
+- `app/prompts/` — prompt templates and the base prompt: `app/prompts/atc_base_prompt.txt`.
 - `app/scenarios/` — JSON scenario definitions used by the trainer.
 - `audio/` — helpers for STT/TTS: `stt.py`, `tts.py`.
 - `scoring/` — analysis and rules (if present) for grading student responses.
-- Default base prompt file: `atc_base_prompt.txt` (repo root). Additional prompt examples in `app/prompts/`.
 
 Key options in `app/config.yaml` (under `modes:`):
 
@@ -140,7 +139,7 @@ pipwin install pyaudio
 
 - Code entrypoint: `app/main.py`.
 - Add or edit scenario definitions in `app/scenarios/` to create new practice exercises (optional; not consumed by the main loop yet).
-- Keep prompts in `prompts/` concise and use the provided templates for consistent AI behavior.
+- Keep prompts in `app/prompts/` concise and use the provided templates for consistent AI behavior.
 
 ## Testing and linting
 
