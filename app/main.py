@@ -32,7 +32,7 @@ def run_session():
 
         print("🧠 Bozeman Tower thinking...")
         completion = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-5-mini",
             messages=[
                 {"role": "system", "content": base_prompt},
                 {"role": "user", "content": user_input},
