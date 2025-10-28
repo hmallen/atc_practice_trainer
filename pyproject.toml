@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 100
+exclude = ["venv", ".venv", "env", "ENV"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E402", "I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
